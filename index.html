@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh Rai — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --accent: #c8a97e;
+      --accent2: #7e9bc8;
+      --text: #e8e4dc;
+      --muted: #7a7a8a;
+      --border: rgba(200,169,126,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.3s ease;
+      opacity: 0.6;
+    }
+    body:hover .cursor { transform: scale(1); }
+
+    /* Noise Overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ——— NAVBAR ——— */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.8s ease 0.2s both;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ——— HERO ——— */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(200,169,126,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(126,155,200,0.06) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,126,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,126,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 30px; height: 1px; background: var(--accent);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      animation: fadeUp 0.9s ease 0.5s both;
+    }
+    .hero-name span {
+      display: block;
+      -webkit-text-stroke: 1.5px var(--accent);
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      animation: fadeUp 0.9s ease 0.6s both;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 36px;
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s ease;
+      animation: fadeUp 0.9s ease 0.7s both;
+      position: relative; overflow: hidden;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--accent);
+      transform: translateX(-100%);
+      transition: transform 0.35s ease;
+      z-index: -1;
+    }
+    .hero-cta:hover { color: var(--bg); }
+    .hero-cta:hover::before { transform: translateX(0); }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      animation: fadeUp 1s ease 1s both;
+    }
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ——— FLOATING ORBS ——— */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 400px; height: 400px; background: rgba(200,169,126,0.08); top: 10%; right: 5%; animation-duration: 14s; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(126,155,200,0.07); bottom: 20%; left: 10%; animation-duration: 10s; animation-delay: -4s; }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ——— SECTIONS ——— */
+    .section {
+      padding: 100px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .section-label {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.7s ease;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 50px;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.7s ease 0.1s;
+    }
+    .visible .section-label,
+    .visible .section-title {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ——— ABOUT ——— */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.9; font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .about-stat { margin-bottom: 28px; }
+    .about-stat:last-child { margin-bottom: 0; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+    /* ——— QUALIFICATIONS ——— */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      display: flex; gap: 40px;
+      padding: 0 0 48px 0;
+      opacity: 0; transform: translateX(-20px);
+      transition: all 0.7s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot {
+      width: 40px; height: 40px; min-width: 40px;
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--accent); font-weight: 700;
+      position: relative; z-index: 2;
+    }
+    .timeline-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      flex: 1;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .timeline-content:hover { border-color: var(--accent); transform: translateX(5px); }
+    .timeline-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-school { color: var(--accent); font-size: 0.85rem; }
+
+    /* ——— SKILLS ——— */
+    .skills-wrap { display: flex; flex-direction: column; gap: 20px; }
+    .skill-bar { opacity: 0; transform: translateY(15px); transition: all 0.6s ease; }
+    .skill-bar.visible { opacity: 1; transform: translateY(0); }
+    .skill-header {
+      display: flex; justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .skill-name { color: var(--text); }
+    .skill-pct { color: var(--accent); font-weight: 500; }
+    .skill-track {
+      height: 4px;
+      background: var(--card);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1) 0.3s;
+    }
+
+    /* ——— CERTIFICATIONS ——— */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.6s ease, border-color 0.3s, transform 0.3s;
+    }
+    .cert-card.visible { opacity: 1; transform: translateY(0); }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-5px) !important; }
+    .cert-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(200,169,126,0.08), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .cert-card:hover::after { opacity: 1; }
+    .cert-icon {
+      font-size: 2rem; margin-bottom: 16px;
+    }
+    .cert-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cert-body { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .cert-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ——— CONTACT ——— */
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 18px;
+      opacity: 0; transform: translateX(-15px);
+      transition: all 0.6s ease;
+    }
+    .contact-item.visible { opacity: 1; transform: translateX(0); }
+    .contact-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-value { color: var(--text); font-size: 0.95rem; }
+    .contact-value a { color: var(--accent); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* ——— FOOTER ——— */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 0.8rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    /* ——— DIVIDER ——— */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 60px;
+      max-width: calc(100% - 120px);
+      margin: 0 auto;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.75rem; }
+      #hero { padding: 100px 24px 60px; }
+      .section { padding: 70px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+      footer { flex-direction: column; gap: 10px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">HR</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#qualification">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Portfolio · 2026</div>
+      <h1 class="hero-name">
+        Harsh<span>Rai</span>
+      </h1>
+      <p class="hero-subtitle">
+        BCA Student & Communication Enthusiast — passionate about technology,
+        language, and the art of making ideas land.
+      </p>
+      <a href="#contact" class="hero-cta">
+        Get In Touch &rarr;
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="divider"></div>
+  <div class="section reveal-section" id="about">
+    <div class="section-label">01 — Introduction</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hello! I'm <strong>Harsh Rai</strong> from Deoria, Uttar Pradesh. Currently pursuing my <strong>BCA (Bachelor of Computer Applications)</strong>, I'm on a mission to bridge technology and communication.</p>
+        <p>I believe that the best tech is only as powerful as the ideas behind it — and clear communication is what brings those ideas to life.</p>
+        <p>Certified by <strong>NIELIT</strong> and continuously learning, I'm driven by curiosity and a passion for making things work — and making them understood.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-stat">
+          <div class="stat-num">BCA</div>
+          <div class="stat-label">Bachelor of Computer Applications</div>
+        </div>
+        <div class="about-stat">
+          <div class="stat-num">2×</div>
+          <div class="stat-label">NIELIT Certifications</div>
+        </div>
+        <div class="about-stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity & Drive to Learn</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUALIFICATIONS -->
+  <div class="divider"></div>
+  <div class="section" id="qualification">
+    <div class="section-label reveal-label">02 — Education</div>
+    <h2 class="section-title reveal-title">Qualification</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">10</div>
+        <div class="timeline-content">
+          <div class="timeline-degree">Secondary Education (10th)</div>
+          <div class="timeline-school">Sant Pushpa Inter College, Deoria</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">12</div>
+        <div class="timeline-content">
+          <div class="timeline-degree">Higher Secondary Education (12th)</div>
+          <div class="timeline-school">SPGIC Sirsia Rampur Kharkhana, Deoria</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">UG</div>
+        <div class="timeline-content">
+          <div class="timeline-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="timeline-school">Currently Pursuing — Under Graduation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="divider"></div>
+  <div class="section" id="skills">
+    <div class="section-label reveal-label">03 — Expertise</div>
+    <h2 class="section-title reveal-title">Skills</h2>
+    <div class="skills-wrap">
+      <div class="skill-bar">
+        <div class="skill-header"><span class="skill-name">Communication</span><span class="skill-pct">95%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span class="skill-name">English Proficiency</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span class="skill-name">Computer Applications</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span class="skill-name">Problem Solving</span><span class="skill-pct">75%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="divider"></div>
+  <div class="section" id="certifications">
+    <div class="section-label reveal-label">04 — Credentials</div>
+    <h2 class="section-title reveal-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-title">NIELIT 'O' Level</div>
+        <div class="cert-body">National Institute of Electronics and Information Technology — Foundation in IT, programming, and office applications.</div>
+        <div class="cert-badge">Certified</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div class="cert-title">NIELIT 'CCC'</div>
+        <div class="cert-body">Course on Computer Concepts — Certification covering essential computing, internet fundamentals, and digital literacy.</div>
+        <div class="cert-badge">Certified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="divider"></div>
+  <div class="section" id="contact">
+    <div class="section-label reveal-label">05 — Connect</div>
+    <h2 class="section-title reveal-title">Contact</h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:harsh457609@gmail.com">harsh457609@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 6394473661</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Gaura Khas, Deoria, Uttar Pradesh</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:36px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent));"></div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:14px;">Let's connect.</div>
+        <p style="color:var(--muted);line-height:1.8;font-size:0.95rem;margin-bottom:24px;">
+          Whether you're looking to collaborate, have an opportunity, or just want to say hello — I'd love to hear from you.
+        </p>
+        <a href="mailto:harsh457609@gmail.com" class="hero-cta" style="display:inline-flex;font-size:0.8rem;">
+          Send a Message →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Harsh Rai</div>
+    <div>© 2026 · All rights reserved</div>
+    <div>Deoria, U.P. · India</div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.transform = `translate(${mx-6}px,${my-6}px)`;
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx-18}px,${ry-18}px)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a').forEach(a => {
+      a.addEventListener('mouseenter', () => { ring.style.transform += ' scale(1.6)'; ring.style.opacity = '0.3'; });
+      a.addEventListener('mouseleave', () => { ring.style.opacity = '0.6'; });
+    });
+
+    // Intersection Observer for reveal animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Skill bars
+          entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+            fill.style.width = fill.dataset.width + '%';
+          });
+          // Timeline items
+          entry.target.querySelectorAll('.timeline-item').forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), i * 150);
+          });
+          // Cert cards
+          entry.target.querySelectorAll('.cert-card').forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), i * 120);
+          });
+          // Contact items
+          entry.target.querySelectorAll('.contact-item').forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), i * 120);
+          });
+          // Skill bars stagger
+          entry.target.querySelectorAll('.skill-bar').forEach((bar, i) => {
+            setTimeout(() => bar.classList.add('visible'), i * 100);
+          });
+          // Section labels & titles
+          entry.target.querySelectorAll('.section-label, .section-title').forEach(el => {
+            el.style.opacity = 1;
+            el.style.transform = 'translateY(0)';
+          });
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.section, [id]').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
